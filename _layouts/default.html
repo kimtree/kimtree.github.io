@@ -12,7 +12,7 @@
 {% feed_meta %}
 {% if jekyll.environment == "production" and site.ga %}
 <script>
-if (location.hostname === 'blog.kimtree.net') {
+if (location.origin === '{{ site.url }}') {
   window.dataLayer = window.dataLayer || [];
   function gtag(){dataLayer.push(arguments)}
   gtag('js', new Date());
