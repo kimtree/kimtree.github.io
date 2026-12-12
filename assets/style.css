@@ -1,0 +1,32 @@
+@font-face {
+  font-family: SUIT;
+  src: url(SUIT-Variable.woff2) format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+:root { color-scheme: light dark; --paper:#fafaf8; --ink:#222521; --muted:#626860; --rule:#dedfd9; --accent:#17644c }
+@media(prefers-color-scheme:dark) {
+  :root { --paper:#161816; --ink:#eeefe9; --muted:#a3aaa2; --rule:#383d38; --accent:#8ddab2 }
+}
+body { margin:0 auto; max-width:43rem; padding:0 6%; background:var(--paper); color:var(--ink); font:17px/1.8 SUIT,system-ui,sans-serif; word-break:keep-all; overflow-wrap:anywhere }
+header, footer, li a, main>h1 { display:flex; justify-content:space-between; align-items:baseline; gap:1rem }
+header { margin:3rem 0 4rem; padding-bottom:1rem; border-bottom:1px solid var(--rule) }
+header a:first-child { font-size:1.35rem; font-weight:800; letter-spacing:-.04em; color:var(--ink) }
+footer { margin:5rem 0 2rem; padding-top:1rem; border-top:1px solid var(--rule) }
+a { color:var(--accent); text-underline-offset:.22em }
+header a, footer a, li a { text-decoration:none }
+a:hover, a:focus-visible { color:var(--accent); text-decoration:underline }
+time, small, footer, header { font-size:.92rem; font-variant-numeric:tabular-nums; color:var(--muted); font-weight:500 }
+h1 { font-size:clamp(1.65rem,5vw,2.1rem); letter-spacing:-.035em; line-height:1.4; margin:.3rem 0 2.2rem }
+section { margin:2.4rem 0 }
+section h2 { color:var(--accent); font-size:1rem; margin:0 0 .45rem }
+section ul { list-style:none; padding:0; margin:0 }
+section li a { padding:.47rem 0; font-weight:550; line-height:1.55; color:inherit }
+section li a:hover { color:var(--accent) }
+article p { margin:1.35em 0 }
+article li a { display:inline; text-decoration:underline }
+blockquote { margin:1.5rem 0; padding-left:1rem; border-left:3px solid var(--rule) }
+pre { overflow:auto; padding:1rem; border:1px solid var(--rule); border-radius:.4rem }
+code { font: .88em/1.65 ui-monospace,monospace }
+img { max-width:100%; height:auto }
+@media(max-width:540px) { header { margin:1.8rem 0 2.6rem } section li a { padding:.65rem 0 } }

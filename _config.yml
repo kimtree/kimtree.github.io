@@ -1,0 +1,12 @@
+title: blog.kimtree.net
+url: https://blog.kimtree.net
+lang: ko
+timezone: Asia/Seoul
+permalink: /posts/:slug/
+ga: G-FZJ59D46XT
+plugins: [jekyll-feed, jekyll-sitemap]
+defaults:
+  - scope:
+      type: posts
+    values:
+      layout: post

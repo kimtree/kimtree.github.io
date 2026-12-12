@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% if page.title %}{{ page.title | escape }} · {% endif %}{{ site.title }}</title>
+<link rel="canonical" href="{{ page.url | absolute_url }}">
+<meta property="og:title" content="{{ page.title | default: site.title | escape }}">
+<meta property="og:url" content="{{ page.url | absolute_url }}">
+<meta name="description" content="{{ page.excerpt | strip_html | normalize_whitespace | truncate: 130 | default: '개발과 일상에 관한 김트리의 기록' | escape }}">
+<link rel="stylesheet" href="/assets/style.css">
+{% feed_meta %}
+{% if jekyll.environment == "production" and site.ga %}
+<script>
+if (location.hostname === 'blog.kimtree.net') {
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments)}
+  gtag('js', new Date());
+  gtag('config', '{{ site.ga }}');
+  const tag = document.createElement('script');
+  tag.async = true;
+  tag.src = 'https://www.googletagmanager.com/gtag/js?id={{ site.ga }}';
+  document.head.appendChild(tag);
+}
+</script>
+{% endif %}
+</head>
+<body>
+<header><a href="/">{{ site.title }}</a><a href="/feed.xml">RSS</a></header>
+<main>{{ content }}</main>
+<footer><a href="/">전체 글</a><a href="#top">맨 위로 ↑</a></footer>
+</body>
+</html>
